@@ -1,20 +1,171 @@
 <!DOCTYPE html>
 <html lang="ru">
-<head>
+<head> 
   <meta charset="UTF-8">
   <title>Sport Shop</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background: #1e293b;
+      color: white;
+      padding: 15px 30px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .logo {
+      height: 50px;
+    }
+
+    main {
+      max-width: 900px;
+      margin: auto;
+      padding: 20px;
+    }
+
+    .card {
+      background: white;
+      padding: 15px;
+      margin: 15px 0;
+      border-radius: 10px;
+    }
+
+    button {
+      background: #22c55e;
+      border: none;
+      padding: 10px 15px;
+      color: white;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+
+    button:hover {
+      background: #16a34a;
+    }
+
+    footer {
+      background: #1e293b;
+      color: white;
+      text-align: center;
+      padding: 15px;
+    }
+
+    /* ЧАТ-БОТ */
+    .chatbot {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 250px;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+      overflow: hidden;
+      font-size: 14px;
+    }
+
+    .chat-header {
+      background: #1e293b;
+      color: white;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .chat-body {
+      padding: 10px;
+      height: 150px;
+      overflow-y: auto;
+    }
+
+    .chat-input {
+      display: flex;
+    }
+
+    .chat-input input {
+      flex: 1;
+      border: none;
+      padding: 8px;
+    }
+
+    .chat-input button {
+      border-radius: 0;
+    }
+  </style>
 </head>
+
 <body>
-  <h1>Магазин спортивных товаров</h1>
-  <p>Мой первый сайт</p>
 
-  <h2>Товары</h2>
-  <ul>
-    <li>Беговая дорожка</li>
-    <li>Скакалка</li>
-    <li>Гантели 10 кг</li>
-  </ul>
+<header>
+  <img src="AHAlogo.png" alt="AHA Sport" class="logo">
+  <h2>AHA Sport</h2>
+</header>
 
-  <button>Купить</button>
+<main>
+  <div class="card">
+  <img src="images/gloves.jpg" class="product-img">
+  <h3>Боксерские перчатки</h3>
+  <button onclick="addToCart('Боксерские перчатки')">Купить</button>
+</div>
+
+<div class="card">
+  <img src="images/dumbbells.jpg" class="product-img">
+  <h3>Гантели 10 кг</h3>
+  <button onclick="addToCart('Гантели 10 кг')">Купить</button>
+</div>
+
+<div class="card">
+  <img src="images/wall.jpg" class="product-img">
+  <h3>Спортивная стенка</h3>
+  <button onclick="addToCart('Спортивная стенка')">Купить</button>
+</div>
+
+<div class="card">
+  <img src="images/legs.jpg" class="product-img">
+  <h3>Тренажёр для ног</h3>
+  <button onclick="addToCart('Тренажёр для ног')">Купить</button>
+</div>
+</main>
+
+<footer>
+  <p>© 2026 AHA Sport</p>
+</footer>
+
+<!-- ЧАТ-БОТ -->
+<div class="chatbot">
+  <div class="chat-header"> Чат-помощник</div>
+  <div class="chat-body" id="chat">
+    <p><b>Бот:</b> Привет! Чем могу помочь?</p>
+  </div>
+  <div class="chat-input">
+    <input type="text" id="userInput" placeholder="Введите сообщение">
+    <button onclick="sendMessage()">➤</button>
+  </div>
+</div>
+
+<script>
+  function addToCart(product) {
+    alert(product + " добавлен в корзину 🛒");
+  }
+
+  function sendMessage() {
+    const input = document.getElementById("userInput");
+    const chat = document.getElementById("chat");
+
+    if (input.value.trim() === "") return;
+
+    chat.innerHTML += `<p><b>Вы:</b> ${input.value}</p>`;
+    chat.innerHTML += `<p><b>Бот:</b> Спасибо за вопрос! Мы скоро ответим </p>`;
+    input.value = "";
+    chat.scrollTop = chat.scrollHeight;
+  }
+</script>
+
 </body>
 </html>
